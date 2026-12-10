@@ -11,7 +11,7 @@
     "height": 2,
     "output": {
       "type": "block",
-      "code": "calendar:calendar-january-1-paper-spring-north"
+      "code": "calendar:calendar-paper-north"
     }
   },
   {
@@ -26,7 +26,7 @@
     "height": 2,
     "output": {
       "type": "block",
-      "code": "calendar:calendar-january-1-hay-spring-north"
+      "code": "calendar:calendar-hay-north"
     }
   },
   {
@@ -42,7 +42,7 @@
     "height": 2,
     "output": {
       "type": "block",
-      "code": "calendar:calendar-january-1-reed-spring-north"
+      "code": "calendar:calendar-reed-north"
     }
   },
   {
@@ -58,7 +58,7 @@
     "height": 2,
     "output": {
       "type": "block",
-      "code": "calendar:calendar-january-1-reed-spring-north"
+      "code": "calendar:calendar-reed-north"
     }
   },
   {
@@ -74,7 +74,7 @@
     "height": 2,
     "output": {
       "type": "block",
-      "code": "calendar:calendar-january-1-bamboo-spring-north"
+      "code": "calendar:calendar-bamboo-north"
     }
   }
 ]

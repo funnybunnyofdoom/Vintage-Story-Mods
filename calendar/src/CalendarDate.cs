@@ -1,0 +1,31 @@
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+
+namespace calendar.src
+{
+    /// <summary>The date a calendar shows: month, day of month and the local season.</summary>
+    public readonly struct CalendarDate
+    {
+        public readonly string Month;  // "january" .. "december"
+        public readonly int Day;       // 1 .. DaysPerMonth
+        public readonly string Season; // "spring", "summer", "fall", "winter"
+
+        public CalendarDate(string month, int day, string season)
+        {
+            Month = month;
+            Day = day;
+            Season = season;
+        }
+
+        public string Key => Month + "-" + Day + "-" + Season;
+
+        public static CalendarDate Now(IWorldAccessor world, BlockPos pos)
+        {
+            IGameCalendar calendar = world.Calendar;
+            int day = (calendar.DayOfYear % calendar.DaysPerMonth) + 1;
+            string month = calendar.MonthName.ToString().ToLowerInvariant();
+            string season = calendar.GetSeason(pos).ToString().ToLowerInvariant();
+            return new CalendarDate(month, day, season);
+        }
+    }
+}

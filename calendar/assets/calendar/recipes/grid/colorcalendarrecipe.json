@@ -11,6 +11,6 @@
   "height": 2,
   "output": {
     "type": "block",
-    "code": "calendar:calendar-january-1-{color}-spring-north"
+    "code": "calendar:calendar-{color}-north"
   }
 }

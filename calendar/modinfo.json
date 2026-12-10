@@ -4,7 +4,7 @@
   "name": "Calendar",
   "authors": ["FunnyBunnyofDOOM"],
   "description": "A calendar to tell time without a gui",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "dependencies": {
     "game": "1.22.0"
   }
