@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -29,71 +29,56 @@ namespace calendar.src
     public class CalendarBlockEntity : BlockEntity
     {
         private int timer;
-        ICoreAPI myapi;
 
         public override void Initialize(ICoreAPI api)
         {
             base.Initialize(api);
-            RegisterGameTickListener(OnTick, 30000);
-            myapi = api;
+            // Only the server swaps the block; clients get the change through normal block sync.
+            if (api.Side == EnumAppSide.Server)
+            {
+                RegisterGameTickListener(OnTick, 30000);
+            }
         }
 
         public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
         {
-            dsc.AppendLine(Lang.Get("calendar:"+this.Block.FirstCodePart(1)) + " " + this.Block.FirstCodePart(2).ToString());
+            dsc.AppendLine(Lang.Get("calendar:" + Block.FirstCodePart(1)) + " " + Block.FirstCodePart(2));
         }
 
         public override void OnBlockPlaced(ItemStack byItemStack = null)
         {
-            EnumSeason season = Api.World.Calendar.GetSeason(this.Pos); //This can get our season for the overlay
-            int dayofmonth = (myapi.World.Calendar.DayOfYear % myapi.World.Calendar.DaysPerMonth) + 1;
-            if (this.Block.FirstCodePart(1) != myapi.World.Calendar.MonthName.ToString() || this.Block.FirstCodePart(2).ToInt() != dayofmonth)
-            {
-                string material = this.Block.FirstCodePart(3);
-                string orientation = this.Block.FirstCodePart(5);
-                if (orientation == null) //This checks for blocks without the new 4th property
-                {
-                    material = "linen";
-                    if (this.Block.FirstCodePart(4) == null) {
-                        orientation = this.Block.FirstCodePart(3);
-                    }else if (this.Block.FirstCodePart(5) == null)
-                    {
-                        orientation = this.Block.FirstCodePart(4);
-                    }
-                    
-                }
-
-                Block block = myapi.World.GetBlock(new AssetLocation("calendar:calendar-" + myapi.World.Calendar.MonthName.ToString() + "-" + dayofmonth + "-" + material + "-" + season.ToString() + "-" + orientation));
-                myapi.World.BlockAccessor.SetBlock(block.BlockId, this.Pos);
-            }
+            base.OnBlockPlaced(byItemStack);
+            UpdateCalendar();
         }
 
-        public void OnTick(float par)
+        public void OnTick(float dt)
         {
-            
-            EnumSeason season = Api.World.Calendar.GetSeason(this.Pos); //This can get our season for the overlay
-            int dayofmonth = (myapi.World.Calendar.DayOfYear % myapi.World.Calendar.DaysPerMonth)+1;
-            if (this.Block.FirstCodePart(1) != myapi.World.Calendar.MonthName.ToString() || this.Block.FirstCodePart(2).ToInt() != dayofmonth)
+            UpdateCalendar();
+        }
+
+        private void UpdateCalendar()
+        {
+            if (Api == null || Api.Side != EnumAppSide.Server) return;
+
+            IGameCalendar calendar = Api.World.Calendar;
+            EnumSeason season = calendar.GetSeason(Pos); // used for the seasonal overlay
+            int dayofmonth = (calendar.DayOfYear % calendar.DaysPerMonth) + 1;
+            string month = calendar.MonthName.ToString();
+            int.TryParse(Block.FirstCodePart(2), out int shownDay);
+
+            if (Block.FirstCodePart(1) == month && shownDay == dayofmonth) return;
+
+            string material = Block.FirstCodePart(3);
+            string orientation = Block.FirstCodePart(5);
+            if (orientation == null) // blocks from before the material/season properties existed
             {
-                string material = this.Block.FirstCodePart(3);
-                
-                string orientation = this.Block.FirstCodePart(5);
-                if (orientation == null) //This checks for blocks without the new 4th property
-                {
-                    material = "linen";
-                    if (this.Block.FirstCodePart(4) == null)
-                    {
-                        orientation = this.Block.FirstCodePart(3);
-                    }
-                    else if (this.Block.FirstCodePart(5) == null)
-                    {
-                        orientation = this.Block.FirstCodePart(4);
-                    }
-                }
-                
-                Block block = myapi.World.GetBlock(new AssetLocation("calendar:calendar-"+ myapi.World.Calendar.MonthName.ToString() +"-"+ dayofmonth +"-"+ material + "-"+ season.ToString() + "-" + orientation));
-                myapi.World.BlockAccessor.SetBlock(block.BlockId, this.Pos);
+                material = "linen";
+                orientation = Block.FirstCodePart(4) ?? Block.FirstCodePart(3);
             }
+
+            Block block = Api.World.GetBlock(new AssetLocation("calendar:calendar-" + month + "-" + dayofmonth + "-" + material + "-" + season.ToString() + "-" + orientation));
+            if (block == null) return;
+            Api.World.BlockAccessor.ExchangeBlock(block.BlockId, Pos);
         }
 
         public override void ToTreeAttributes(ITreeAttribute tree)
