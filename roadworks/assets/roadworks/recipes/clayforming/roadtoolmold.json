@@ -1,5 +1,5 @@
 {
-	ingredient: { type: "item", code: "game:clay-*", name: "type", allowedVariants: ["blue", "fire"] },
+	ingredient: { type: "item", code: "game:clay-*", name: "color", allowedVariants: ["blue", "fire", "red"] },
 	pattern: [[
 		"##############",
 		"##############",
@@ -33,5 +33,5 @@
 			"##############"
 		]],
 	name: "Road Tool Mold",
-	output: { type: "block", code: "roadworks:roadtoolmold-raw-roadtool"  }
+	output: { type: "block", code: "roadworks:roadtoolmold-{color}-raw-roadtool" }
 }

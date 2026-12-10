@@ -22,8 +22,12 @@
 			"fillHeight": 1,
 			"moldrackable": true,
 			"onmoldrackTransform": { rotation: { z: 90 } },
-			"drop": { type: "item", code: "roadworks:{tooltype}head-{metal}" }
+			"drop": { type: "item", code: "roadworks:{tooltype}head-{metal}" },
+			"handbook": { exclude: true }
 		},
+		"*": {
+			"handbook": { exclude: true }
+		}
 	},
 	entityClassByType: {
 		"roadtoolmold-burned-*": "ToolMold",
@@ -39,7 +43,8 @@
 		}
 	},
 	blockmaterial: "Ceramic",
-	creativeinventory: { "general": ["*"], "construction": ["*"] },
+	// Legacy uncoloured molds, kept so molds already in existing worlds keep working.
+	// New molds are made from toolmold-raw.json / toolmold-fired.json (coloured like vanilla 1.22 molds).
 	replaceable: 700,
 	resistance: 1.5,
 	maxStackSize: 8,

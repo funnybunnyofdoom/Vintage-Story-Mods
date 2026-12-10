@@ -2,8 +2,8 @@
   "code": "roadblockbrick",
   "shape": { "base": "game:block/basic/cube-lowered-{cover}" },
   "creativeinventory": {
-    "general": [ "*-free-*" ],
-    "decorative": [ "*-free-*" ]
+    "general": [ "*-free-fire", "*-free-black", "*-free-brown", "*-free-cream", "*-free-gray", "*-free-orange", "*-free-red", "*-free-tan", "*-free-clinker" ],
+    "decorative": [ "*-free-fire", "*-free-black", "*-free-brown", "*-free-cream", "*-free-gray", "*-free-orange", "*-free-red", "*-free-tan", "*-free-clinker" ]
   },
   "blockmaterialByType": {
     "*": "Ceramic"
@@ -20,14 +20,19 @@
     },
     {
       "code": "type",
-      "states": [ "blue", "brown", "fire", "red" ]
+      "states": [ "blue", "fire", "black", "brown", "cream", "gray", "orange", "red", "tan", "clinker" ]
     }
   ],
   "behaviorsByType": {
     "*-snow-*": [ { "name": "BreakSnowFirst" } ]
   },
-  "textures": {
-    "sides": { "base": "game:block/clay/brick/{type}*" }
+  "texturesByType": {
+    "*-blue": {
+      "sides": { "base": "game:block/clay/brick/four/running/gray*" }
+    },
+    "*": {
+      "sides": { "base": "game:block/clay/brick/four/running/{type}*" }
+    }
   },
   "resistanceByType": {
     "*-snow-*": 0.2,
@@ -78,6 +83,12 @@
     "scale": 0.37
   },
   "dropsByType": {
+    "*-blue": [
+      {
+        "type": "block",
+        "code": "roadworks:roadblockbrick-free-gray"
+      }
+    ],
     "*": [
       {
         "type": "block",

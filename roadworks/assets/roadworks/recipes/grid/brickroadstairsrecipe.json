@@ -6,7 +6,7 @@
       "code": "roadworks:roadblockbrick-free-*",
       "name": "road",
       "quantity": 3,
-      "allowedVariants": [ "blue", "brown", "fire", "red" ]
+      "allowedVariants": [ "fire", "black", "brown", "cream", "gray", "orange", "red", "tan", "clinker" ]
     }
   },
   "shapeless": true,

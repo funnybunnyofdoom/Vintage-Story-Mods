@@ -16,7 +16,7 @@
     "*": [
       {
         "name": "WrenchOrientable",
-        "properties": { "baseCode": "roadstairscobblestone-up-{cover}-{rock}" }
+        "properties": { "baseCode": "roadstairswood-up-*-{cover}-{wood}" }
       }
     ]
   },
