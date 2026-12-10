@@ -8,7 +8,7 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"sulphur": "game:item/resource/crushed/leadoxide"
+		"sulphur": "game:item/resource/crushed/lime"
 	},
 	"elements": [
 		{
