@@ -6,8 +6,8 @@
     "FunnyBunnyofDOOM"
   ],
   "description": "Tiered roads and a road tool",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "dependencies": {
-    "game": ""
+    "game": "1.22.0"
   }
 }

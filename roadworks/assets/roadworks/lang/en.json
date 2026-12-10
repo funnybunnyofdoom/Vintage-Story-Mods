@@ -32,20 +32,38 @@
 
   //New Brick Roads by Clay Type
 
-  "roadworks:block-roadblockbrick-*-blue": "Blue Brick Road",
+  "roadworks:block-roadblockbrick-*-blue": "(Legacy) Blue Brick Road",
   "roadworks:block-roadblockbrick-*-brown": "Brown Brick Road",
   "roadworks:block-roadblockbrick-*-fire": "Fire Brick Road",
   "roadworks:block-roadblockbrick-*-red": "Red Brick Road",
+  "roadworks:block-roadblockbrick-*-black": "Black Brick Road",
+  "roadworks:block-roadblockbrick-*-cream": "Cream Brick Road",
+  "roadworks:block-roadblockbrick-*-gray": "Gray Brick Road",
+  "roadworks:block-roadblockbrick-*-orange": "Orange Brick Road",
+  "roadworks:block-roadblockbrick-*-tan": "Tan Brick Road",
+  "roadworks:block-roadblockbrick-*-clinker": "Clinker Brick Road",
 
-  "roadworks:block-roadstairsbrick-*-blue": "Blue Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-blue": "(Legacy) Blue Brick Road Stairs",
   "roadworks:block-roadstairsbrick-*-brown": "Brown Brick Road Stairs",
   "roadworks:block-roadstairsbrick-*-fire": "Fire Brick Road Stairs",
   "roadworks:block-roadstairsbrick-*-red": "Red Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-black": "Black Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-cream": "Cream Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-gray": "Gray Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-orange": "Orange Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-tan": "Tan Brick Road Stairs",
+  "roadworks:block-roadstairsbrick-*-clinker": "Clinker Brick Road Stairs",
 
-  "roadworks:block-ramp-brick-*-*-blue": "Blue Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-blue": "(Legacy) Blue Brick Road Ramp",
   "roadworks:block-ramp-brick-*-*-brown": "Brown Brick Road Ramp",
   "roadworks:block-ramp-brick-*-*-fire": "Fire Brick Road Ramp",
   "roadworks:block-ramp-brick-*-*-red": "Red Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-black": "Black Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-cream": "Cream Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-gray": "Gray Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-orange": "Orange Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-tan": "Tan Brick Road Ramp",
+  "roadworks:block-ramp-brick-*-*-clinker": "Clinker Brick Road Ramp",
 
   //New gravel Roads by Stone Type
 
@@ -204,8 +222,10 @@
   "roadworks:block-roadstairscobblestone-*-*-*-suevite": "suevite Cobblestone Road Stairs",
 
   "roadworks:block-unfinishedasphalt": "Unpaved Asphalt",
-  "roadworks:block-roadtoolmold-raw-roadtool": "Raw Road Tool Mold",
-  "roadworks:block-roadtoolmold-burned-roadtool": "Road Tool Mold",
+  "roadworks:block-roadtoolmold-raw-roadtool": "(Legacy) Raw Road Tool Mold",
+  "roadworks:block-roadtoolmold-burned-roadtool": "(Legacy) Road Tool Mold",
+  "roadworks:block-roadtoolmold-*-raw-roadtool": "Raw Road Tool Mold",
+  "roadworks:block-roadtoolmold-*-fired-roadtool": "Road Tool Mold",
   "roadworks:item-roadtoolhead-chert": "Chert Road Tool Head",
   "roadworks:item-roadtoolhead-granite": "Granite Road Tool Head",
   "roadworks:item-roadtoolhead-andesite": "Andesite Road Tool Head",

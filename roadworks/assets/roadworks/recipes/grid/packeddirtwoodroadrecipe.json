@@ -10,7 +10,7 @@
         "type": "item",
         "code": "game:plank-*",
         "name": "wood",
-        "skipVariants": [ "agedebony" ],
+        "skipVariants": [ "agedebony", "veryaged" ],
         "quantity": 4
       }
     },

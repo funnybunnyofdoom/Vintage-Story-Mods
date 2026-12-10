@@ -10,7 +10,7 @@
       "loadFromProperties": "block/rockwithdeposit"
     }
   ],
-  "skipVariants": [ "*-obsidian", "*-halite", "*-scoria", "*-tuff" ],
+  "skipVariants": [ "*-obsidian", "*-halite", "*-scoria", "*-tuff", "*-travertine" ],
   "behaviorsByType": {
     "*-snow-*": [ { "name": "BreakSnowFirst" } ]
   },

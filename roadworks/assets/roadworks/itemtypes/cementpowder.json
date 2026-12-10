@@ -2,7 +2,7 @@
   "code": "cementpowder",
   "heldTpIdleAnimation": "holdbothhands",
   "shape": { "base": "roadworks:item/cementpowder" },
-  "texture": { "base": "game:item/resource/crushed/leadoxide" },
+  "texture": { "base": "game:item/resource/crushed/lime" },
   "attributes": {
     "dissolveInWater": false,
     "displaycaseable": true,
