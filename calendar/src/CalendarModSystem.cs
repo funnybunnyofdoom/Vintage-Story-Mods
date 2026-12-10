@@ -15,6 +15,7 @@ namespace calendar.src
     {
         // Client side state
         private ICoreClientAPI capi;
+        private CalendarTextTextures textTextures;
         private readonly HashSet<BlockEntityCalendar> loadedCalendars = new HashSet<BlockEntityCalendar>();
         private readonly ConcurrentDictionary<string, MeshData> meshCache = new ConcurrentDictionary<string, MeshData>();
         private readonly ConcurrentDictionary<string, Shape> shapeCache = new ConcurrentDictionary<string, Shape>();
@@ -30,8 +31,16 @@ namespace calendar.src
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
+            textTextures = new CalendarTextTextures(api);
             // One cheap listener for all calendars: when the in-game day changes, redraw them.
             api.Event.RegisterGameTickListener(OnClientTick, 2000);
+            // A rebuilt block atlas loses the rendered text, so render it again and redraw.
+            api.Event.ReloadTextures += () =>
+            {
+                textTextures.Clear();
+                meshCache.Clear();
+                shownDateStamp = -1;
+            };
         }
 
         public override void StartServerSide(ICoreServerAPI api)
@@ -52,6 +61,9 @@ namespace calendar.src
             if (stamp == shownDateStamp) return;
             shownDateStamp = stamp;
 
+            // Month and day text is the same everywhere; only the season overlay depends on position.
+            textTextures.EnsureDate(CalendarDate.Now(capi.World, capi.World.Player?.Entity?.Pos.AsBlockPos ?? new BlockPos(0, 0, 0)));
+
             foreach (BlockEntityCalendar be in loadedCalendars)
             {
                 be.MarkDirty(true);
@@ -61,6 +73,12 @@ namespace calendar.src
         /// <summary>
         /// Builds (or reuses) the calendar mesh for the given date. Runs on the tesselation thread.
         /// </summary>
+        /// <summary>Renders the text for a date if needed. Main thread only.</summary>
+        internal void EnsureText(CalendarDate date) => textTextures.EnsureDate(date);
+
+        /// <summary>Whether the text for a date has been rendered, so a mesh can be built for it.</summary>
+        internal bool HasText(CalendarDate date) => textTextures.HasDate(date);
+
         internal MeshData GetOrCreateMesh(ITesselatorAPI tesselator, Block block, CalendarDate date)
         {
             string key = block.Code.ToShortString() + "|" + date.Key;
@@ -69,7 +87,7 @@ namespace calendar.src
                 Shape shape = GetShape(block);
                 if (shape == null) return null;
 
-                var texSource = new CalendarTextureSource(capi, tesselator.GetTextureSource(block), block, date);
+                var texSource = new CalendarTextureSource(capi, tesselator.GetTextureSource(block), block, date, textTextures);
                 CompositeShape cshape = block.Shape;
                 tesselator.TesselateShape("calendar", shape, out MeshData mesh, texSource,
                     new Vec3f(cshape.rotateX, cshape.rotateY, cshape.rotateZ));
@@ -80,7 +98,18 @@ namespace calendar.src
         private Shape GetShape(Block block)
         {
             AssetLocation loc = block.Shape.Base.Clone().WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json");
-            return shapeCache.GetOrAdd(loc.ToShortString(), _ => Shape.TryGet(capi, loc));
+            return shapeCache.GetOrAdd(loc.ToShortString(), _ =>
+            {
+                Shape shape = Shape.TryGet(capi, loc);
+                if (shape == null) return null;
+                // The rendered text textures are sized to the text areas, so map each text face to the whole texture.
+                foreach (string name in new[] { "top_text", "bottom_text" })
+                {
+                    ShapeElementFace face = shape.GetElementByName(name)?.FacesResolved?[BlockFacing.SOUTH.Index];
+                    if (face != null) face.Uv = new float[] { 0, 0, 16, 16 };
+                }
+                return shape;
+            });
         }
 
         public override void Dispose()

@@ -30,6 +30,12 @@ namespace calendar.src
             else
             {
                 modSystem.Track(this);
+                // Render this date's text on the main thread if no calendar has needed it yet.
+                CalendarDate date = CalendarDate.Now(api.World, Pos);
+                if (!modSystem.HasText(date))
+                {
+                    ((ICoreClientAPI)api).Event.EnqueueMainThreadTask(() => modSystem.EnsureText(date), "calendar-text");
+                }
             }
         }
 
@@ -47,6 +53,18 @@ namespace calendar.src
             if (modSystem == null || LegacyCalendar.IsLegacy(Block)) return false;
 
             CalendarDate date = CalendarDate.Now(Api.World, Pos);
+            if (!modSystem.HasText(date))
+            {
+                // The text can only be rendered on the main thread. Draw the plain block for now and redraw once it exists.
+                var capi = (ICoreClientAPI)Api;
+                capi.Event.EnqueueMainThreadTask(() =>
+                {
+                    modSystem.EnsureText(date);
+                    if (modSystem.HasText(date)) MarkDirty(true);
+                }, "calendar-text");
+                return false;
+            }
+
             MeshData mesh = modSystem.GetOrCreateMesh(tessThreadTesselator, Block, date);
             if (mesh == null) return false;
 

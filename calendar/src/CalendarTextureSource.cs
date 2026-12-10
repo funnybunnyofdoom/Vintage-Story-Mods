@@ -5,9 +5,9 @@ using Vintagestory.API.MathTools;
 namespace calendar.src
 {
     /// <summary>
-    /// Points the calendar shape's day, month and season faces at the textures for a given date.
+    /// Points the calendar shape's day and month faces at the rendered text for a given date, and the season
+    /// overlay at that season's texture (declared on the block as season-X so it is already in the block atlas).
     /// Every other texture (the backing material) comes from the block as usual.
-    /// The date textures are declared on the block (day-N, month-X, season-X) so they are already in the block atlas.
     /// </summary>
     public class CalendarTextureSource : ITexPositionSource
     {
@@ -20,10 +20,12 @@ namespace calendar.src
         private readonly ITexPositionSource blockSource;
         private readonly Block block;
         private readonly CalendarDate date;
+        private readonly CalendarTextTextures text;
 
-        public CalendarTextureSource(ICoreClientAPI capi, ITexPositionSource blockSource, Block block, CalendarDate date)
+        public CalendarTextureSource(ICoreClientAPI capi, ITexPositionSource blockSource, Block block, CalendarDate date, CalendarTextTextures text)
         {
             this.capi = capi;
+            this.text = text;
             this.blockSource = blockSource;
             this.block = block;
             this.date = date;
@@ -35,17 +37,18 @@ namespace calendar.src
         {
             get
             {
-                string mapped = textureCode switch
+                switch (textureCode)
                 {
-                    ShapeDayCode => "day-" + date.Day,
-                    ShapeMonthCode => "month-" + date.Month,
-                    ShapeSeasonCode => "season-" + date.Season,
-                    _ => null
-                };
-
-                if (mapped != null && block.Textures.TryGetValue(mapped, out CompositeTexture tex) && tex.Baked != null)
-                {
-                    return capi.BlockTextureAtlas.Positions[tex.Baked.TextureSubId];
+                    case ShapeDayCode:
+                        return text.Get(CalendarTextTextures.DayLabel(date.Day)) ?? blockSource[textureCode];
+                    case ShapeMonthCode:
+                        return text.Get(CalendarTextTextures.MonthLabel(date.Month)) ?? blockSource[textureCode];
+                    case ShapeSeasonCode:
+                        if (block.Textures.TryGetValue("season-" + date.Season, out CompositeTexture tex) && tex.Baked != null)
+                        {
+                            return capi.BlockTextureAtlas.Positions[tex.Baked.TextureSubId];
+                        }
+                        break;
                 }
                 return blockSource[textureCode];
             }
