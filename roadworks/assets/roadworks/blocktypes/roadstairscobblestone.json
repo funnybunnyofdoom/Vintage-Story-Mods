@@ -26,13 +26,13 @@
       "loadFromProperties": "block/rockwithdeposit"
     }
   ],
-  "skipVariants": [ "*-obsidian", "*-halite", "*-scoria", "*-tuff" ],
+  "skipVariants": [ "*-obsidian", "*-halite", "*-scoria", "*-tuff", "*-travertine" ],
   "behaviorsByType": {
     "*-snow-*": [ { "name": "BreakSnowFirst" } ],
     "*": [
       {
         "name": "WrenchOrientable",
-        "properties": { "baseCode": "roadstairscobblestone-up-{cover}-{rock}" }
+        "properties": { "baseCode": "roadstairscobblestone-up-*-{cover}-{type}" }
       }
     ]
   },

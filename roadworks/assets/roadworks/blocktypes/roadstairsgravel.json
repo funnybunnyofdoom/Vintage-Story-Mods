@@ -31,7 +31,7 @@
     "*": [
       {
         "name": "WrenchOrientable",
-        "properties": { "baseCode": "roadstairsgravel-up-{cover}-{rock}" }
+        "properties": { "baseCode": "roadstairsgravel-up-*-{cover}-{rock}" }
       }
     ]
   },

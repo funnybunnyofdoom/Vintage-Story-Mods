@@ -23,19 +23,19 @@
     },
     {
       "code": "type",
-      "states": [ "blue", "brown", "fire", "red" ]
+      "states": [ "blue", "fire", "black", "brown", "cream", "gray", "orange", "red", "tan", "clinker" ]
     }
   ],
   "creativeinventory": {
-    "general": [ "*-up-north-free-*" ],
-    "construction": [ "*-up-north-free-*" ]
+    "general": [ "*-up-north-free-fire", "*-up-north-free-black", "*-up-north-free-brown", "*-up-north-free-cream", "*-up-north-free-gray", "*-up-north-free-orange", "*-up-north-free-red", "*-up-north-free-tan", "*-up-north-free-clinker" ],
+    "construction": [ "*-up-north-free-fire", "*-up-north-free-black", "*-up-north-free-brown", "*-up-north-free-cream", "*-up-north-free-gray", "*-up-north-free-orange", "*-up-north-free-red", "*-up-north-free-tan", "*-up-north-free-clinker" ]
   },
   "behaviorsByType": {
     "*-snow-*": [ { "name": "BreakSnowFirst" } ],
     "*": [
       {
         "name": "WrenchOrientable",
-        "properties": { "baseCode": "roadstairscobblestone-up-{cover}-{rock}" }
+        "properties": { "baseCode": "roadstairsbrick-up-*-{cover}-{type}" }
       }
     ]
   },
@@ -108,9 +108,14 @@
     "*": "Ceramic"
   },
   "texturesByType": {
+    "*-blue": {
+      "sides": {
+        "base": "game:block/clay/brick/four/running/gray*"
+      }
+    },
     "*": {
       "sides": {
-        "base": "game:block/clay/brick/{type}*"
+        "base": "game:block/clay/brick/four/running/{type}*"
       }
     }
   },

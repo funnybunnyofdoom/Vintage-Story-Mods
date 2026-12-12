@@ -18,7 +18,7 @@
 			"loadFromProperties": "block/rockwithdeposit"
 		}
 	],
-	"skipVariants": [ "*-obsidian", "*-halite", "*-scoria", "*-tuff" ],
+	"skipVariants": [ "*-obsidian", "*-halite", "*-scoria", "*-tuff", "*-travertine" ],
 	"creativeinventory": {
 		"general": [ "*-1-north-*" ],
 		"construction": [ "*-1-north-*" ]

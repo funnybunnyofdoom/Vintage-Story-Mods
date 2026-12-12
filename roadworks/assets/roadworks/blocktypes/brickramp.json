@@ -1,4 +1,4 @@
-﻿{
+{
 	"code": "ramp-brick",
 	"class": "blockRamp",
 	"attributes": {
@@ -15,12 +15,12 @@
 		{ "loadFromProperties": "abstract/horizontalorientation" },
 		{
 			"code": "type",
-			"states": [ "blue", "brown", "fire", "red" ]
+			"states": [ "blue", "fire", "black", "brown", "cream", "gray", "orange", "red", "tan", "clinker" ]
 		}
 	],
 	"creativeinventory": {
-		"general": [ "*-1-north-*" ],
-		"construction": [ "*-1-north-*" ]
+		"general": [ "*-1-north-fire", "*-1-north-black", "*-1-north-brown", "*-1-north-cream", "*-1-north-gray", "*-1-north-orange", "*-1-north-red", "*-1-north-tan", "*-1-north-clinker" ],
+		"construction": [ "*-1-north-fire", "*-1-north-black", "*-1-north-brown", "*-1-north-cream", "*-1-north-gray", "*-1-north-orange", "*-1-north-red", "*-1-north-tan", "*-1-north-clinker" ]
 	},
 	"sidesolidByType": {
 		"*-north-*": {
@@ -85,8 +85,13 @@
 		"*": "Ceramic"
 
 	},
-	"textures": {
-		"all": { "base": "game:block/clay/brick/{type}*" }
+	"texturesByType": {
+		"*-blue": {
+			"all": { "base": "game:block/clay/brick/four/running/gray*" }
+		},
+		"*": {
+			"all": { "base": "game:block/clay/brick/four/running/{type}*" }
+		}
 	},
 	"replaceable": 700,
 	"resistance": 2.0,

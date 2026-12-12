@@ -168,7 +168,7 @@
     "roadblock-*-brick": [
       {
         "type": "block",
-        "code": "roadworks:roadblock-brick-free-blue"
+        "code": "roadworks:roadblockbrick-free-gray"
       }
     ],
     "*": [

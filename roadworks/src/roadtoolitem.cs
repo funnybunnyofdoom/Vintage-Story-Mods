@@ -29,6 +29,8 @@ namespace roadworks.src
 
         public override void OnLoaded(ICoreAPI api)
         {
+            base.OnLoaded(api);
+
             if (api.Side != EnumAppSide.Client) return;
             ICoreClientAPI capi = api as ICoreClientAPI;
 
@@ -95,28 +97,12 @@ namespace roadworks.src
 
             IPlayer byPlayer = (byEntity as EntityPlayer).Player;
 
-            if (byEntity.World is IClientWorldAccessor)
-            {
-                ModelTransform tf = new ModelTransform();
-                tf.EnsureDefaultValues();
-
-                float rotateToTill = GameMath.Clamp(secondsUsed * 18, 0, 2f);
-                float scrape = GameMath.SmoothStep(1 / 0.4f * GameMath.Clamp(secondsUsed - 0.35f, 0, 1));
-                float scrapeShake = secondsUsed > 0.35f && secondsUsed < 0.75f ? (float)(GameMath.Sin(secondsUsed * 50) / 60f) : 0;
-
-                float rotateWithReset = Math.Max(0, rotateToTill - GameMath.Clamp(24 * (secondsUsed - 0.75f), 0, 2));
-                float scrapeWithReset = Math.Max(0, scrape - Math.Max(0, 20 * (secondsUsed - 0.75f)));
-
-                tf.Origin.Set(0f, 0, 0.5f);
-                tf.Rotation.Set(0, rotateWithReset * 45, 0);
-                tf.Translation.Set(scrapeShake, 0, scrapeWithReset / 2);
-
-                byEntity.Controls.UsingHeldItemTransformBefore = tf;
-            }
+            // The swing is played by the "hoe" heldTpUseAnimation set in itemtypes/roadtool.json.
+            // (EntityControls.UsingHeldItemTransformBefore is obsolete and no longer has any effect.)
 
             if (secondsUsed > 0.35f && secondsUsed < 0.87f)
             {
-                Vec3d dir = new Vec3d().AheadCopy(1, 0, byEntity.SidedPos.Yaw - GameMath.PI);
+                Vec3d dir = new Vec3d().AheadCopy(1, 0, byEntity.Pos.Yaw - GameMath.PI);
                 Vec3d pos = blockSel.Position.ToVec3d().Add(0.5 + dir.X, 1.03, 0.5 + dir.Z);
 
                 pos.X -= dir.X * secondsUsed * 1 / 0.75f * 1.2f;
@@ -158,20 +144,15 @@ namespace roadworks.src
             }
             else if (block.Code.Path.Contains("gravel"))
             {
-                // Split the block code path by the delimiter '-'
-                string[] pathParts = block.Code.Path.Split('-');
-                // Get the last element which should be the rock type
-                string rockType = pathParts[pathParts.Length - 1];
+                // Layered gravel (gravel-{rock}-land-{layer}) also starts with "gravel-", so read the rock variant
+                string rockType = GetRockType(block);
 
                 // Use the rock type to get the corresponding road block
                 topaveblock = byEntity.World.GetBlock(new AssetLocation($"roadworks:roadblockgravel-free-{rockType}"));
             }
             else if (block.Code.Path.Contains("cobblestone"))
             {
-                // Split the block code path by the delimiter '-'
-                string[] pathParts = block.Code.Path.Split('-');
-                // Get the last element which should be the rock type
-                string rockType = pathParts[pathParts.Length - 1];
+                string rockType = GetRockType(block);
 
                 // Use the rock type to get the corresponding road block
                 topaveblock = byEntity.World.GetBlock(new AssetLocation($"roadworks:roadblockcobblestone-free-{rockType}"));
@@ -188,7 +169,8 @@ namespace roadworks.src
 
 
 
-            if (block.Sounds != null) byEntity.World.PlaySoundAt(block.Sounds.Place, pos.X, pos.Y, pos.Z, null);
+            // BlockSounds.Place is now a SoundAttributes struct, not an AssetLocation.
+            if (block.Sounds != null) byEntity.World.PlaySoundAt(block.Sounds.Place, pos, 0, null);
 
             byEntity.World.BlockAccessor.SetBlock(topaveblock.BlockId, pos);
             slot.Itemstack.Collectible.DamageItem(byEntity.World, byEntity, byPlayer.InventoryManager.ActiveHotbarSlot);
@@ -201,9 +183,20 @@ namespace roadworks.src
             byEntity.World.BlockAccessor.MarkBlockDirty(pos);
         }
 
+        private static string GetRockType(Block block)
+        {
+            string rockType = block.Variant["rock"];
+            if (!string.IsNullOrEmpty(rockType)) return rockType;
+
+            // Fall back to the last part of the code, e.g. gravel-granite
+            string[] pathParts = block.Code.Path.Split('-');
+            return pathParts[pathParts.Length - 1];
+        }
+
         public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot)
         {
-            return interactions.Append(base.GetHeldInteractionHelp(inSlot));
+            WorldInteraction[] baseHelp = base.GetHeldInteractionHelp(inSlot);
+            return interactions == null ? baseHelp : interactions.Append(baseHelp);
         }
     }
 }

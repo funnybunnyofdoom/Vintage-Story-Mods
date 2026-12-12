@@ -36,15 +36,38 @@
   "roadworks:block-roadblock-brick-*-fire": "Огнеупорная кирпичная дорога",
   "roadworks:block-roadblock-brick-*-red": "Красная кирпичная дорога",
 
-  "roadworks:block-roadstairsbrick-*-blue": "Синие кирпичные ступени",
+  "roadworks:block-roadblockbrick-*-blue": "(Устаревшая) Синяя кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-fire": "Огнеупорная кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-black": "Чёрная кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-brown": "Коричневая кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-cream": "Кремовая кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-gray": "Серая кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-orange": "Оранжевая кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-red": "Красная кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-tan": "Бежевая кирпичная дорога",
+  "roadworks:block-roadblockbrick-*-clinker": "Клинкерная кирпичная дорога",
+
+  "roadworks:block-roadstairsbrick-*-blue": "(Устаревшие) Синие кирпичные ступени",
   "roadworks:block-roadstairsbrick-*-brown": "Коричневые кирпичные ступени",
   "roadworks:block-roadstairsbrick-*-fire": "Огнеупорные кирпичные ступени",
   "roadworks:block-roadstairsbrick-*-red": "Красные кирпичные ступени",
+  "roadworks:block-roadstairsbrick-*-black": "Чёрные кирпичные ступени",
+  "roadworks:block-roadstairsbrick-*-cream": "Кремовые кирпичные ступени",
+  "roadworks:block-roadstairsbrick-*-gray": "Серые кирпичные ступени",
+  "roadworks:block-roadstairsbrick-*-orange": "Оранжевые кирпичные ступени",
+  "roadworks:block-roadstairsbrick-*-tan": "Бежевые кирпичные ступени",
+  "roadworks:block-roadstairsbrick-*-clinker": "Клинкерные кирпичные ступени",
 
-  "roadworks:block-ramp-brick-*-*-blue": "Синий кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-blue": "(Устаревший) Синий кирпичный пандус",
   "roadworks:block-ramp-brick-*-*-brown": "Коричневый кирпичный пандус",
   "roadworks:block-ramp-brick-*-*-fire": "Огнеупорный кирпичный пандус",
   "roadworks:block-ramp-brick-*-*-red": "Красный кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-black": "Чёрный кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-cream": "Кремовый кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-gray": "Серый кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-orange": "Оранжевый кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-tan": "Бежевый кирпичный пандус",
+  "roadworks:block-ramp-brick-*-*-clinker": "Клинкерный кирпичный пандус",
 
   //New gravel Roads by Stone Type
 
@@ -203,8 +226,10 @@
   "roadworks:block-roadstairscobblestone-*-*-*-suevite": "Суевитовые булыжные ступени дороги",
 
   "roadworks:block-unfinishedasphalt": "Незавершенный асфальт",
-  "roadworks:block-roadtoolmold-raw-roadtool": "Сырой шаблон дорожного инструмента",
-  "roadworks:block-roadtoolmold-burned-roadtool": "Шаблон дорожного инструмента",
+  "roadworks:block-roadtoolmold-raw-roadtool": "(Устаревший) Сырой шаблон дорожного инструмента",
+  "roadworks:block-roadtoolmold-burned-roadtool": "(Устаревший) Шаблон дорожного инструмента",
+  "roadworks:block-roadtoolmold-*-raw-roadtool": "Сырой шаблон дорожного инструмента",
+  "roadworks:block-roadtoolmold-*-fired-roadtool": "Шаблон дорожного инструмента",
   "roadworks:item-roadtoolhead-chert": "Головка дорожного инструмента из кремня",
   "roadworks:item-roadtoolhead-granite": "Головка дорожного инструмента из гранита",
   "roadworks:item-roadtoolhead-andesite": "Головка дорожного инструмента из андезита",
@@ -241,7 +266,7 @@
   "roadworks:itemdesc-roadtool-*": "Дорожный инструмент можно использовать для утрамбовки почвы в грунтовые дороги и незавершенного асфальта в асфальтовые дороги.",
 
   "roadworks:craftinginfo-roadblock-title": "Механика крафта: Дороги",
-  "roadworks:craftinginfo-roadblock-text": "<strong>Дороги</strong><br><br>Это руководство научит вас, как создавать и прокладывать дороги, чтобы увеличить вашу скорость передвижения по миру.<br><br><strong>Грунтовые дороги</strong><br><br>Грунтовые дороги можно сделать, утрамбовывая почву дорожным инструментом.<br><br><strong>Гравийные, деревянные и кирпичные дороги</strong><br><br>Эти дороги создаются в сетке крафта с использованием гравия или досок на грунте, или кирпичей на растворе.<br><br><strong>Бетонные дороги</strong><br><br>Порошковый цемент изготавливается из <a href=\"handbook://item-lime\">извести</a>, глины и различных порошковых пород и минералов. Порошковый цемент затем обжигается в доменной печи, в результате чего получаются бетонные дороги. <br><br><strong>Асфальтовые дороги</strong><br><br>Асфальт - это самый высокий уровень дороги. Начните с обжига бревен в доменной печи, чтобы создать креозотовую смолу. Смешайте креозотовую смолу с водой в бочке, чтобы создать жидкую смолу. Добавьте гравий или песок в жидкую смолу и запечатайте на 24 часа. После завершения добавьте песок, если вы уже добавили гравий, или гравий, если вы уже добавили песок. Вы получите незавершенный асфальт из бочки. Уложите незавершенный асфальт и затем используйте дорожный инструмент, чтобы утрамбовать асфальт в пригодную для использования дорогу.",
+  "roadworks:craftinginfo-roadblock-text": "<strong>Дороги</strong><br><br>Это руководство научит вас, как создавать и прокладывать дороги, чтобы увеличить вашу скорость передвижения по миру.<br><br><strong>Грунтовые дороги</strong><br><br>Грунтовые дороги можно сделать, утрамбовывая почву дорожным инструментом.<br><br><strong>Гравийные, булыжные, деревянные и кирпичные дороги</strong><br><br>Эти дороги создаются в сетке крафта с использованием гравия, булыжника или досок на грунте, или кирпичей на растворе. Блоки гравия и булыжника также можно замостить на месте дорожным инструментом.<br><br><strong>Бетонные дороги</strong><br><br>Порошковый цемент изготавливается из <a href=\"handbook://item-lime\">извести</a>, глины и различных порошковых пород и минералов. Порошковый цемент затем обжигается в доменной печи, в результате чего получаются бетонные дороги. <br><br><strong>Асфальтовые дороги</strong><br><br>Асфальт - это самый высокий уровень дороги. Начните с обжига бревен в доменной печи, чтобы создать креозотовую смолу. Смешайте креозотовую смолу с водой в бочке, чтобы создать жидкую смолу. Добавьте гравий или песок в жидкую смолу и запечатайте на 24 часа. После завершения добавьте песок, если вы уже добавили гравий, или гравий, если вы уже добавили песок. Вы получите незавершенный асфальт из бочки. Уложите незавершенный асфальт и затем используйте дорожный инструмент, чтобы утрамбовать асфальт в пригодную для использования дорогу.",
 
   "game:item-creature-humanoid-trader-roads": "Торговец дорожными работами",
   "game:tradingwindow-humanoid-trader-roads": "Дорожный торговец",

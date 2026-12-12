@@ -1,4 +1,4 @@
-﻿{
+{
 	"code": "ramp-wood",
 	"class": "blockRamp",
 	"attributes": {
@@ -259,7 +259,7 @@
 
 		},
 		"walkByType": {
-			"*": "game:walk/planks"
+			"*": "game:walk/wood"
 		}
 	}
 }

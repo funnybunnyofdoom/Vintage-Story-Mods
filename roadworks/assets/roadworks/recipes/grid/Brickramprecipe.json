@@ -5,7 +5,7 @@
         "type": "block",
         "code": "roadworks:roadblockbrick-free-*",
         "name": "clay",
-        "allowedVariants": [ "blue", "brown", "fire", "red" ],
+        "allowedVariants": [ "fire", "black", "brown", "cream", "gray", "orange", "red", "tan", "clinker" ],
         "quantity": 1
       }
     },

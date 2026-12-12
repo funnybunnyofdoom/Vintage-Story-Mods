@@ -11,7 +11,7 @@
       "code": "game:burnedbrick-*",
       "name": "type",
       "quantity": 8,
-      "allowedVariants": [ "red", "blue", "fire", "brown"]
+      "allowedVariants": [ "fire", "black", "brown", "cream", "gray", "orange", "red", "tan", "clinker" ]
     }
   },
   "shapeless": true,
