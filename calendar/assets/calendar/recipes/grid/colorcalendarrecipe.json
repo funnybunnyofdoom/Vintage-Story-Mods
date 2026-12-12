@@ -4,13 +4,27 @@
     "F": {
       "type": "item",
       "code": "game:cloth-*",
-      "name":  "color"
+      "name": "color",
+      "allowedVariants": [
+        "plain",
+        "blue",
+        "red",
+        "yellow",
+        "green",
+        "purple",
+        "pink",
+        "orange",
+        "brown",
+        "gray",
+        "black",
+        "white"
+      ]
     }
   },
   "width": 2,
   "height": 2,
   "output": {
     "type": "block",
-    "code": "calendar:calendar-january-1-{color}-spring-north"
+    "code": "calendar:calendar-{color}-north"
   }
 }

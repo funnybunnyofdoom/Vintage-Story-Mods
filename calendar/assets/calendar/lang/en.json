@@ -1,8 +1,8 @@
 {
-  "calendar:block-calendar-*-*-*": "Calendar",
+  "calendar:block-calendar-*": "Calendar",
   "calendar:december": "December",
   "calendar:january": "January",
-  "calendar:february": "Februrary",
+  "calendar:february": "February",
   "calendar:march": "March",
   "calendar:april": "April",
   "calendar:may": "May",
