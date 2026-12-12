@@ -6,6 +6,6 @@
   "description": "adds various juices and containers",
   "version": "1.0.2",
   "dependencies": {
-    "game": ""
+    "game": "1.22.0"
   }
 }

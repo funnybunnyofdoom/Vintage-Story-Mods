@@ -1,7 +1,7 @@
 {
 	"code": "sidebarrel",
-	"class": "EJBlockBarrel",
-	"entityClass": "EJBEbarrel",
+	"class": "BlockBarrel",
+	"entityClass": "Barrel",
 	"behaviors": [ { "name": "UnstableFalling" } ],
 	"shape": { "base": "extrajuice:block/sidebarrel_tapped" },
 	"creativeinventory": {
@@ -18,7 +18,12 @@
 	},
 	"attributes": {
 		"partialAttachable": true,
-		"capacityLitres": 50
+		"capacityLitres": 50,
+		"emptyShape": "extrajuice:block/sidebarrel_tapped",
+		"sealedShape": "extrajuice:block/sidebarrel_tapped",
+		"contentsShape": "game:block/basic/nothing",
+		"opaqueLiquidContentsShape": "game:block/basic/nothing",
+		"liquidContentsShape": "game:block/basic/nothing"
 	},
 	"sideao": {
 		"all": false

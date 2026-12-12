@@ -3,7 +3,7 @@
   "variantGroups": [
     {
         "code": "type",
-        "loadFromProperties": "block/fruit"
+        "states": [ "blackcurrant", "blueberry", "breadfruit", "cherry", "cranberry", "lychee", "mango", "orange", "peach", "pear", "pineapple", "pinkapple", "pomegranate", "redapple", "redcurrant", "saguaro", "whitecurrant", "yellowapple" ]
     }
   ],
   "class": "ItemLiquidPortion",

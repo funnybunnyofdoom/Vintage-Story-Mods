@@ -5,7 +5,7 @@
 	"variantgroups": [
 		{
 			"code": "type",
-			"states": [ "cabbage", "pumpkin", "carrot", "onion", "parsnip", "turnip", "bellpepper", "olive" ]
+			"states": [ "cabbage", "pumpkin", "carrot", "onion", "parsnip", "turnip", "bellpepper" ]
 		}
 	],
 	"attributes": {

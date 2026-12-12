@@ -3,10 +3,9 @@
   "variantGroups": [
     {
       "code": "type",
-      "loadFromProperties": "block/flower"
+      "states": [ "catmint", "cornflower", "forgetmenot", "heather", "horsetail", "orangemallow", "wilddaisy", "westerngorse", "cowparsley", "goldenpoppy", "woad" ]
     }
   ],
-  "skipVariants": [ "*-lilyofthevalley", "*-edelweiss"],
   "class": "ItemLiquidPortion",
   "matterState": "liquid",
   "attributes": {

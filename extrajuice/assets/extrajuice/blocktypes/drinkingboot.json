@@ -2,8 +2,8 @@
   "code": "drinkingboot",
   "creativeinventory": { "general": [ "*" ] },
   "textures": {
-    "all": {
-      "base": "game:entity/humanoid/seraphclothes/foot/commoner-boots-r"
+    "commoner-boots": {
+      "base": "game:entity/humanoid/seraphclothes/foot/commoner-boots"
     }
   },
   "shape": { "base": "extrajuice:block/drinkingboot-right" },
@@ -40,11 +40,7 @@
         "emptyShapeLoc": "extrajuice:block/drinkingboot-right",
         "opaqueContentShapeLoc": "extrajuice:block/drinkingboot-right-liquidcontents",
         "liquidContentShapeLoc": "extrajuice:block/drinkingboot-right-liquidcontents"
-      },
-      "mealContainer": true,
-      "mealBlockCode": "extrajuice:block/drinkingGlass-meal",
-      "servingCapacity": 2,
-      "bowlContents": null
+      }
     }
   },
   "doNotRenderAtLod2": true,
