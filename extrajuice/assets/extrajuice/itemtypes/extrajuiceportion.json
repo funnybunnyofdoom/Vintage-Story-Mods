@@ -3,7 +3,7 @@
   "variantGroups": [
     {
       "code": "type",
-      "states": [ "cabbage","pumpkin","carrot","onion","parsnip","turnip","bellpepper","olive" ]
+      "states": [ "cabbage","pumpkin","carrot","onion","parsnip","turnip","bellpepper" ]
     }
   ],
   "class": "ItemLiquidPortion",
@@ -24,7 +24,6 @@
         "alphaByType": {
           "*-pumpkin": 255,
           "*-carrot": 255,
-          "*-olive": 255,
           "*-turnip": 255,
           "*-parsnip": 255,
           "*": 178
@@ -33,7 +32,6 @@
       "isOpaqueByType": {
         "*-pumpkin": true,
         "*-carrot": true,
-        "*-olive": true,
         "*-turnip": true,
         "*-parsnip": true,
         "*": false

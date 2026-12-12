@@ -1,210 +1,92 @@
-  /*[{
+[
+  {
     "op": "add",
-    "path": "/attributesByType",
+    "path": "/attributesByType/*-cabbage/juiceableProperties",
     "value": {
-      "*-turnip": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-turnip",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-turnip",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
+      "litresPerItem": 0.5,
+      "liquidStack": {
+        "type": "item",
+        "code": "extrajuice:extrajuiceportion-{type}",
+        "stacksize": 1
       },
-      "*-parsnip": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-parsnip",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-parsnip",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
-      },
-      "*-onion": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-{type}",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-{type}",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
-      },
-      "*-olive": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-{type}",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-{type}",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/food/pie/fill-mixedvegetable" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
-      },
-      "*-bellpepper": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-{type}",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-{type}",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
-      },
-      "*-carrot": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-{type}",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-{type}",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
+      "pressedStack": {
+        "type": "item",
+        "code": "extrajuice:extrapressedmash-{type}",
+        "stacksize": 1
       }
     },
-    "file": "itemtypes/food/vegetable.json"
+    "file": "game:itemtypes/food/vegetable.json"
   },
   {
     "op": "add",
-    "path": "/attributesByType/*-cabbage",
+    "path": "/attributesByType/*-pumpkin/juiceableProperties",
     "value": {
-      "juiceableProperties": {
-        "litresPerItem": 0.5,
-        "liquidStack": {
-          "type": "item",
-          "code": "extrajuice:extrajuiceportion-{type}",
-          "stacksize": 1
-        },
-        "pressedStack": {
-          "type": "item",
-          "code": "extrajuice:extrapressedmash-{type}",
-          "stacksize": 1
-        }
+      "litresPerItem": 0.5,
+      "liquidStack": {
+        "type": "item",
+        "code": "extrajuice:extrajuiceportion-{type}",
+        "stacksize": 1
       },
-      "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-      "nutritionPropsWhenInMeal": {
-        "satiety": 150,
-        "foodcategory": "Vegetable"
-      },
-      "inPieProperties": {
-        "texture": "block/food/pie/fill-{type}",
-        "partType": "Filling"
+      "pressedStack": {
+        "type": "item",
+        "code": "extrajuice:extrapressedmash-{type}",
+        "stacksize": 1
       }
     },
-    "file": "itemtypes/food/vegetable.json"
+    "file": "game:itemtypes/food/vegetable.json"
   },
-    {
-      "op": "add",
-      "path": "/attributesByType/*-pumpkin",
-      "value": {
-        "juiceableProperties": {
-          "litresPerItem": 0.5,
-          "liquidStack": {
-            "type": "item",
-            "code": "extrajuice:extrajuiceportion-{type}",
-            "stacksize": 1
-          },
-          "pressedStack": {
-            "type": "item",
-            "code": "extrajuice:extrapressedmash-{type}",
-            "stacksize": 1
-          }
-        },
-        "inContainerTexture": { "base": "block/wood/barrel/raw-{type}" },
-        "nutritionPropsWhenInMeal": {
-          "satiety": 150,
-          "foodcategory": "Vegetable"
-        },
-        "inPieProperties": {
-          "texture": "block/food/pie/fill-{type}",
-          "partType": "Filling"
-        }
+  {
+    "op": "add",
+    "path": "/attributesByType/*-onion/juiceableProperties",
+    "value": {
+      "litresPerItem": 0.5,
+      "liquidStack": {
+        "type": "item",
+        "code": "extrajuice:extrajuiceportion-{type}",
+        "stacksize": 1
       },
-      "file": "itemtypes/food/vegetable.json"
-    }
-]*/
+      "pressedStack": {
+        "type": "item",
+        "code": "extrajuice:extrapressedmash-{type}",
+        "stacksize": 1
+      }
+    },
+    "file": "game:itemtypes/food/vegetable.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributesByType/*-bellpepper/juiceableProperties",
+    "value": {
+      "litresPerItem": 0.5,
+      "liquidStack": {
+        "type": "item",
+        "code": "extrajuice:extrajuiceportion-{type}",
+        "stacksize": 1
+      },
+      "pressedStack": {
+        "type": "item",
+        "code": "extrajuice:extrapressedmash-{type}",
+        "stacksize": 1
+      }
+    },
+    "file": "game:itemtypes/food/vegetable.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributesByType/*/juiceableProperties",
+    "value": {
+      "litresPerItem": 0.5,
+      "liquidStack": {
+        "type": "item",
+        "code": "extrajuice:extrajuiceportion-{type}",
+        "stacksize": 1
+      },
+      "pressedStack": {
+        "type": "item",
+        "code": "extrajuice:extrapressedmash-{type}",
+        "stacksize": 1
+      }
+    },
+    "file": "game:itemtypes/food/vegetable.json"
+  }
+]
