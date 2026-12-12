@@ -51,15 +51,11 @@
         "emptyShapeLoc": "extrajuice:block/mug-{handle}",
         "opaqueContentShapeLoc": "extrajuice:block/drinkingglass-contents",
         "liquidContentShapeLoc": "extrajuice:block/drinkingglass-liquidcontents"
-      },
-      "mealContainer": true,
-      "mealBlockCode": "extrajuice:block/drinkingGlass-meal",
-      "servingCapacity": 2,
-      "bowlContents": null
+      }
     }
   },
   "doNotRenderAtLod2": true,
-  "blockmaterial": "Wood",
+  "blockmaterial": "Metal",
   "replaceable": 300,
   "liquidSelectable": 1,
   "resistance": 0.75,

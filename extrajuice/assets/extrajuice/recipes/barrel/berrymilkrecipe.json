@@ -10,6 +10,7 @@
       "type": "item",
       "code": "game:fruit-*",
       "name": "fruit",
+      "allowedVariants": [ "blackcurrant", "blueberry", "breadfruit", "cherry", "cranberry", "lychee", "mango", "orange", "peach", "pear", "pineapple", "pinkapple", "pomegranate", "redapple", "redcurrant", "saguaro", "whitecurrant", "yellowapple" ],
       "quantity": 1
     }
   ],

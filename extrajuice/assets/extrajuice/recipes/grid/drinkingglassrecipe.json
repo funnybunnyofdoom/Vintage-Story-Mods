@@ -6,7 +6,7 @@
         "type": "block",
         "code": "game:glass-*",
         "name": "type",
-        "allowedVariants": [ "quartz", "plain", "green", "blue", "violet", "red", "yellow", "brown", "vintage", "pink" ],
+        "allowedVariants": [ "quartz", "plain", "green", "blue", "violet", "red", "yellow", "brown", "vintage", "smoky", "pink" ],
         "quantity": 1
       }
     },

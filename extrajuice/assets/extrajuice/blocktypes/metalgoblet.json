@@ -8,7 +8,7 @@
     }
   ],
   "textures": {
-    "all": { "base": "game:block/metal/ingot/{metal}*" }
+    "all": { "base": "game:block/metal/ingot/{metal}" }
   },
   "shape": {
 "base": "extrajuice:block/goblet"
@@ -46,11 +46,7 @@
         "emptyShapeLoc": "extrajuice:block/goblet",
         "opaqueContentShapeLoc": "extrajuice:block/goblet-liquidcontents",
         "liquidContentShapeLoc": "extrajuice:block/goblet-liquidcontents"
-      },
-      "mealContainer": true,
-      "mealBlockCode": "extrajuice:block/goblet-liquidcontents",
-      "servingCapacity": 2,
-      "bowlContents": null
+      }
     }
   },
   "doNotRenderAtLod2": true,

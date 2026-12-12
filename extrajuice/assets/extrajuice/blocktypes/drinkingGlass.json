@@ -33,11 +33,7 @@
 				"emptyShapeLoc": "extrajuice:block/drinkingglass-empty-ground",
 				"opaqueContentShapeLoc": "extrajuice:block/drinkingglass-contents",
 				"liquidContentShapeLoc": "extrajuice:block/drinkingglass-liquidcontents"
-			},
-			"mealContainer": true,
-			"mealBlockCode": "extrajuice:block/drinkingGlass-meal",
-			"servingCapacity": 2,
-			"bowlContents": null
+			}
 		}
 	},
 	"shape": {
