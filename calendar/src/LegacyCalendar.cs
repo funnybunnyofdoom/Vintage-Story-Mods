@@ -1,5 +1,6 @@
 using System;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace calendar.src
@@ -46,22 +47,46 @@ namespace calendar.src
         /// <summary>Replaces old calendar item stacks in a player's inventories with the new block.</summary>
         public static void MigratePlayerInventory(ICoreServerAPI sapi, IServerPlayer player)
         {
-            var inventories = player?.InventoryManager?.Inventories;
-            if (inventories == null) return;
-
-            foreach (IInventory inv in inventories.Values)
+            // A failed migration must never stop a player from joining.
+            try
             {
-                if (inv == null) continue;
-                foreach (ItemSlot slot in inv)
-                {
-                    if (slot?.Itemstack?.Block is not Block block) continue;
-                    if (!TryGetReplacement(sapi.World, block, out Block replacement)) continue;
+                var inventories = player?.InventoryManager?.Inventories;
+                if (inventories == null) return;
 
-                    // Item stacks always use the north-facing variant, like freshly crafted calendars.
-                    Block north = sapi.World.GetBlock(replacement.CodeWithVariant("side", "north")) ?? replacement;
-                    slot.Itemstack = new ItemStack(north, slot.Itemstack.StackSize);
-                    slot.MarkDirty();
+                foreach (IInventory inv in inventories.Values)
+                {
+                    // The creative inventory is generated, holds nothing to migrate, and throws when enumerated.
+                    if (inv == null || inv.ClassName == GlobalConstants.creativeInvClassName) continue;
+
+                    try
+                    {
+                        MigrateInventory(sapi, inv);
+                    }
+                    catch (Exception e)
+                    {
+                        sapi.Logger.Warning("[calendar] Skipped migrating old calendars in inventory {0} of {1}: {2}", inv.InventoryID, player.PlayerName, e.Message);
+                    }
                 }
+            }
+            catch (Exception e)
+            {
+                sapi.Logger.Warning("[calendar] Skipped migrating old calendars for {0}: {1}", player?.PlayerName, e.Message);
+            }
+        }
+
+        private static void MigrateInventory(ICoreServerAPI sapi, IInventory inv)
+        {
+            int count = inv.Count;
+            for (int i = 0; i < count; i++)
+            {
+                ItemSlot slot = inv[i];
+                if (slot?.Itemstack?.Block is not Block block) continue;
+                if (!TryGetReplacement(sapi.World, block, out Block replacement)) continue;
+
+                // Item stacks always use the north-facing variant, like freshly crafted calendars.
+                Block north = sapi.World.GetBlock(replacement.CodeWithVariant("side", "north")) ?? replacement;
+                slot.Itemstack = new ItemStack(north, slot.Itemstack.StackSize);
+                slot.MarkDirty();
             }
         }
     }
