@@ -19,7 +19,7 @@
     "ingredients": {
       "F": {
         "type": "block",
-        "code": "game:hay-normal"
+        "code": "game:hay-*-ud"
       }
     },
     "width": 2,
