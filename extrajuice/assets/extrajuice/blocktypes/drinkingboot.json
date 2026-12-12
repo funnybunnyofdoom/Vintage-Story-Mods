@@ -2,7 +2,7 @@
   "code": "drinkingboot",
   "creativeinventory": { "general": [ "*" ] },
   "textures": {
-    "all": {
+    "commoner-boots": {
       "base": "game:entity/humanoid/seraphclothes/foot/commoner-boots"
     }
   },
