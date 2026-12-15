@@ -2809,12 +2809,12 @@ namespace bunnyserverutilities
                         ironManPlayerList.Add(player.PlayerUID);
                         player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup, Lang.Get("bunnyserverutilities:ironman-confirmed"), Vintagestory.API.Common.EnumChatType.Notification);
                         player.InventoryManager.DiscardAll();
-                        IInventory gearslot = player.InventoryManager.GetInventory(player.Entity.GearInventory.InventoryID);
+                        IInventory gearslot = player.InventoryManager.GetOwnInventory(GlobalConstants.characterInvClassName);
                         player.InventoryManager.DropAllInventoryItems(gearslot);
                         PlayerSpawnPos oldspawn = new PlayerSpawnPos();
                         oldspawn.x = (((int)sapi.World.DefaultSpawnPosition.X));
                         oldspawn.y = (((int)sapi.World.DefaultSpawnPosition.Y));
-                        oldspawn.z = (((int)sapi.World.DefaultSpawnPosition.X));
+                        oldspawn.z = (((int)sapi.World.DefaultSpawnPosition.Z));
                         player.SetSpawnPosition(oldspawn);
                         implayer = player;
                         player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup, Lang.Get("bunnyserverutilities:ironman-teleport-wait"), Vintagestory.API.Common.EnumChatType.Notification);
@@ -3974,7 +3974,7 @@ namespace bunnyserverutilities
         {
             if ((randx / sapi.WorldManager.ChunkSize == chunkCoord.X) & (randz / sapi.WorldManager.ChunkSize == chunkCoord.Y))
             {
-                BlockPos checkheight = new BlockPos();
+                BlockPos checkheight = new BlockPos(Dimensions.NormalWorld);
                 checkheight.X = randx;
                 checkheight.Y = 1;
                 checkheight.Z = randz;
@@ -3991,7 +3991,7 @@ namespace bunnyserverutilities
             if (rtprandx / sapi.WorldManager.ChunkSize == chunkCoord.X & (rtprandz / sapi.WorldManager.ChunkSize == chunkCoord.Y) & (teleporting == true))
             {
                 Splayer.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup, Lang.Get("bunnyserverutilities:new-rtp"), Vintagestory.API.Common.EnumChatType.Notification);
-                BlockPos checkheight = new BlockPos();
+                BlockPos checkheight = new BlockPos(Dimensions.NormalWorld);
                 checkheight.X = rtprandx;
                 checkheight.Y = 1;
                 checkheight.Z = rtprandz;
@@ -4003,7 +4003,7 @@ namespace bunnyserverutilities
             if (imx / sapi.WorldManager.ChunkSize == chunkCoord.X & (imz / sapi.WorldManager.ChunkSize == chunkCoord.Y) & (imteleporting == true))
             {
                 implayer.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup, Lang.Get("bunnyserverutilities:ironman-teleporting"), Vintagestory.API.Common.EnumChatType.Notification);
-                BlockPos checkheight = new BlockPos();
+                BlockPos checkheight = new BlockPos(Dimensions.NormalWorld);
                 checkheight.X = imx;
                 checkheight.Y = 1;
                 checkheight.Z = imz;
