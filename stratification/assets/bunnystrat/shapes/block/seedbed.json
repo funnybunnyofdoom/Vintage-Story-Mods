@@ -1,0 +1,63 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "soil": [ 16, 16 ],
+    "seed": [ 8, 8 ]
+  },
+  "textures": {
+    "soil": "bunnystrat:block/seedbed-soil",
+    "seed": "bunnystrat:item/berryseeds-raw-blueberry"
+  },
+  "elements": [
+    {
+      "name": "mound",
+      "from": [ 4.0, 0.0, 4.0 ],
+      "to": [ 12.0, 1.0, 12.0 ],
+      "faces": {
+        "north": { "texture": "#soil", "uv": [ 4.0, 0.0, 12.0, 1.0 ] },
+        "east": { "texture": "#soil", "uv": [ 4.0, 0.0, 12.0, 1.0 ] },
+        "south": { "texture": "#soil", "uv": [ 4.0, 0.0, 12.0, 1.0 ] },
+        "west": { "texture": "#soil", "uv": [ 4.0, 0.0, 12.0, 1.0 ] },
+        "up": { "texture": "#soil", "uv": [ 4.0, 4.0, 12.0, 12.0 ] },
+        "down": { "texture": "#soil", "uv": [ 4.0, 4.0, 12.0, 12.0 ] }
+      }
+    },
+    {
+      "name": "seed1",
+      "from": [ 6.0, 1.0, 6.5 ],
+      "to": [ 7.0, 1.5, 7.5 ],
+      "faces": {
+        "north": { "texture": "#seed", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
+        "east": { "texture": "#seed", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
+        "south": { "texture": "#seed", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
+        "west": { "texture": "#seed", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
+        "up": { "texture": "#seed", "uv": [ 2.0, 2.0, 3.0, 3.0 ] }
+      }
+    },
+    {
+      "name": "seed2",
+      "from": [ 8.5, 1.0, 8.0 ],
+      "to": [ 9.5, 1.5, 9.0 ],
+      "faces": {
+        "north": { "texture": "#seed", "uv": [ 5.0, 4.0, 6.0, 4.5 ] },
+        "east": { "texture": "#seed", "uv": [ 5.0, 4.0, 6.0, 4.5 ] },
+        "south": { "texture": "#seed", "uv": [ 5.0, 4.0, 6.0, 4.5 ] },
+        "west": { "texture": "#seed", "uv": [ 5.0, 4.0, 6.0, 4.5 ] },
+        "up": { "texture": "#seed", "uv": [ 5.0, 4.0, 6.0, 5.0 ] }
+      }
+    },
+    {
+      "name": "seed3",
+      "from": [ 7.0, 1.0, 9.5 ],
+      "to": [ 8.0, 1.5, 10.5 ],
+      "faces": {
+        "north": { "texture": "#seed", "uv": [ 3.0, 5.0, 4.0, 5.5 ] },
+        "east": { "texture": "#seed", "uv": [ 3.0, 5.0, 4.0, 5.5 ] },
+        "south": { "texture": "#seed", "uv": [ 3.0, 5.0, 4.0, 5.5 ] },
+        "west": { "texture": "#seed", "uv": [ 3.0, 5.0, 4.0, 5.5 ] },
+        "up": { "texture": "#seed", "uv": [ 3.0, 5.0, 4.0, 6.0 ] }
+      }
+    }
+  ]
+}

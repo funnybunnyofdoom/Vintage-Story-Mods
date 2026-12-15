@@ -90,3 +90,6 @@ Will add a feature to progress to day whenever a player logs in.
 
 -Bunny's Oil
 	liquid oil resource used for crude crafting and refinement (Looks like there is already another crude oil mod. We'll need to look into that one so we don't make a redundant mod.)
+
+-Bunny's Stratification: [FunnyBunnyofDOOM]
+	Grow berry bushes from seed. Cut berries with a knife to get seeds, which must be cold stratified (kept at 5°C or colder for about 1.5 months) before they sprout. Sow them before winter, keep them in a cellar, or carry them through the cold. Seedlings become vanilla bush cuttings with their own random traits. Needs game 1.22+.

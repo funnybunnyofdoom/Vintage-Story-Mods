@@ -1,0 +1,31 @@
+{
+  "code": "berryseedbed",
+  "class": "BlockBerrySeedBed",
+  "entityClass": "BerrySeedBed",
+  "variantgroups": [
+    { "code": "type", "states": [ "beautyberry", "blackberry", "blueberry", "cloudberry", "cranberry", "blackcurrant", "raspberry", "redcurrant", "whitecurrant", "strawberry" ] }
+  ],
+  "behaviors": [ { "name": "Unstable" } ],
+  "shape": { "base": "bunnystrat:block/seedbed" },
+  "textures": {
+    "soil": { "base": "bunnystrat:block/seedbed-soil" },
+    "seed": { "base": "bunnystrat:item/berryseeds-raw-{type}" }
+  },
+  "drawtype": "JSON",
+  "renderpass": "OpaqueNoCull",
+  "blockmaterial": "Soil",
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "replaceable": 3000,
+  "resistance": 0.5,
+  "rainPermeable": true,
+  "collisionbox": null,
+  "selectionbox": { "x1": 0.25, "y1": 0, "z1": 0.25, "x2": 0.75, "y2": 0.125, "z2": 0.75 },
+  "sounds": {
+    "place": "game:block/plant",
+    "break": "game:block/plant",
+    "hit": "game:block/plant"
+  },
+  "materialDensity": 600
+}
