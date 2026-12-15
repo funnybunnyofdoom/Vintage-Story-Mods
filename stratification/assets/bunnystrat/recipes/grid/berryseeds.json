@@ -1,0 +1,38 @@
+[
+  {
+    "ingredientPattern": "K,B",
+    "shapeless": true,
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:knife-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:fruit-*",
+        "name": "type",
+        "quantity": 4,
+        "allowedVariants": [
+          "beautyberry",
+          "blackberry",
+          "blueberry",
+          "cloudberry",
+          "cranberry",
+          "blackcurrant",
+          "raspberry",
+          "redcurrant",
+          "whitecurrant",
+          "strawberry"
+        ]
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "bunnystrat:berryseeds-raw-{type}",
+      "quantity": 2
+    }
+  }
+]

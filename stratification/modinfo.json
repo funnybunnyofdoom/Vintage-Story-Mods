@@ -1,0 +1,13 @@
+{
+  "type": "code",
+  "modid": "bunnystrat",
+  "name": "Bunny's Stratification",
+  "authors": [ "FunnyBunnyofDOOM" ],
+  "description": "Grow berry bushes from seed. Berry seeds must be cold stratified (kept below 5°C for a while) before they will germinate: sow them in autumn and let winter do the work, or chill them in a cellar or your pack first.",
+  "version": "1.0.0",
+  "side": "Universal",
+  "dependencies": {
+    "game": "1.22.0",
+    "survival": "1.22.0"
+  }
+}
